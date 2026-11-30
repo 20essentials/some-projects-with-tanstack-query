@@ -73,5 +73,9 @@ export const projects = [
   {
     urlFile: baseUrl('/batching'),
     titleProject: 'Batching'
+  },
+  {
+    urlFile: baseUrl('/basic-graphql-request'),
+    titleProject: 'Basic Graphql Request'
   }
 ];
