@@ -11,6 +11,10 @@ export const projects = [
     titleProject: 'Simple'
   },
   {
+    urlFile: baseUrl('/playground'),
+    titleProject: 'Playground'
+  },
+  {
     urlFile: baseUrl('/auto-refetching'),
     titleProject: 'Auto Refetching'
   },
