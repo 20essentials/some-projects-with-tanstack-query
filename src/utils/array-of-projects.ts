@@ -81,5 +81,9 @@ export const projects = [
   {
     urlFile: baseUrl('/basic-graphql-request'),
     titleProject: 'Basic Graphql Request'
+  },
+  {
+    urlFile: baseUrl('/suspense-streaming-nextjs-app-router'),
+    titleProject: 'Suspense Streaming Nextjs App Router'
   }
 ];
