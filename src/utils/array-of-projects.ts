@@ -85,5 +85,9 @@ export const projects = [
   {
     urlFile: baseUrl('/suspense-streaming-nextjs-app-router'),
     titleProject: 'Suspense Streaming Nextjs App Router'
+  },
+  {
+    urlFile: baseUrl('/react-native'),
+    titleProject: 'React Native'
   }
 ];
