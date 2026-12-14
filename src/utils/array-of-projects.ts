@@ -89,5 +89,9 @@ export const projects = [
   {
     urlFile: baseUrl('/react-native'),
     titleProject: 'React Native'
+  },
+  {
+    urlFile: baseUrl('/contacts-tanstack-router'),
+    titleProject: 'Contacts TanStack Router'
   }
 ];
