@@ -1,11 +1,11 @@
 ---
 name: add-code-from-tanstack-as-a-project
-description: Añade un ejemplo oficial de TanStack Query para React a src/projects/{name}, adaptándolo como componente autónomo y registrándolo en el catálogo del proyecto.
+description: Añade un ejemplo oficial de TanStack Query para React a src/projects/{prefix}-{name}, adaptándolo como componente autónomo y registrándolo en el catálogo del proyecto.
 ---
 
 # Añadir un ejemplo de TanStack Query como proyecto
 
-Usa este procedimiento cuando el usuario solicite añadir un ejemplo oficial de TanStack Query para React a este proyecto. El resultado debe ser un componente React autónomo en `src/projects/{name}/index.tsx`, no una copia del proyecto original.
+Usa este procedimiento cuando el usuario solicite añadir un ejemplo oficial de TanStack Query para React a este proyecto. El resultado debe ser un componente React autónomo en `src/projects/{prefix}-{name}/index.tsx`, no una copia del proyecto original.
 
 ## 1. Elegir y nombrar el ejemplo
 
@@ -13,7 +13,7 @@ Usa este procedimiento cuando el usuario solicite añadir un ejemplo oficial de 
 - Si no proporciona una URL, pregunta qué ejemplo quiere antes de continuar.
 - Acepta enlaces a la documentación, por ejemplo `https://tanstack.com/query/latest/docs/framework/react/examples/auto-refetching`, o enlaces directos de GitHub, por ejemplo `https://github.com/tanstack/query/tree/main/examples/react/auto-refetching`.
 - Si la URL está acompañada de texto, extrae la URL. Quita la barra final, los parámetros de consulta y cualquier fragmento; el último segmento de la ruta es el nombre del ejemplo.
-- Normaliza `{name}` como un slug en minúsculas con guiones. Usa ese nombre para la carpeta y el registro.
+- Normaliza `{name}` como un slug en minúsculas con guiones. El nombre de la carpeta será `{prefix}-{name}`; conserva `{name}` sin prefijo para derivar el título del registro.
 
 ## 2. Obtener el código oficial
 
@@ -25,7 +25,15 @@ Usa este procedimiento cuando el usuario solicite añadir un ejemplo oficial de 
 
 ## 3. Crear el componente
 
-Crea `src/projects/{name}/index.tsx`, creando el directorio si hace falta y reemplazando el archivo existente si ya está presente.
+Antes de crear la carpeta, revisa los directorios directos de `src/projects/` y determina el siguiente prefijo:
+
+- Busca el mayor prefijo numérico de los directorios con formato `{número}-{slug}` y súmale 1.
+- El primer prefijo es `01`; usa al menos dos dígitos (`01`, `02`, ..., `09`, `10`, ..., `99`, `100`).
+- No renumeres ni muevas proyectos existentes.
+- Si ya existe un directorio para el mismo `{name}`, reutiliza su prefijo actual en vez de crear un duplicado. Si existe sin prefijo, renómbralo a `src/projects/{prefix}-{name}/` usando el siguiente prefijo disponible.
+- La carpeta nueva debe llamarse `src/projects/{prefix}-{name}/`.
+
+Crea `src/projects/{prefix}-{name}/index.tsx` en esa carpeta y reemplaza el archivo si ya está presente.
 
 - Conserva la lógica esencial de TanStack Query: hooks como `useQuery`, `useMutation`, `useInfiniteQuery` y `useQueryClient`; `queryKey` y `queryFn`; configuración del `QueryClient` y `QueryClientProvider`; y estados de renderizado como `isPending`, `error`, `data` e `isFetching`.
 - Elimina el bootstrap de ReactDOM, incluidos `ReactDOM.createRoot(...)`, `document.getElementById('root')` y el montaje de `<App />`. Deja el componente exportado para que Astro lo monte; no montes directamente en el DOM desde `src/projects/*`.
@@ -51,12 +59,13 @@ En `src/utils/array-of-projects.ts`, añade un elemento al array `projects` con 
 
 ```ts
 {
-  urlFile: baseUrl('/{name}'),
+  urlFile: baseUrl('/{prefix}-{name}'),
   titleProject: 'Title',
 }
 ```
 
 - Convierte el slug `{name}` a un título legible capitalizando cada palabra separada por guiones; por ejemplo, `load-more-infinite-scroll` se convierte en `Load More Infinite Scroll`.
+- En `urlFile`, usa el nombre exacto de la carpeta, incluido el prefijo (por ejemplo, `baseUrl('/24-simple')`).
 - Respeta el formato actual del archivo y no dupliques un ejemplo ya registrado.
 
 ## 6. Verificar y reportar
