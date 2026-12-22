@@ -1,9 +1,8 @@
 @layer theme, base, components, utilities;
-
 /* theme: tokens, variables and project palette */
 @layer theme {
   :root {
-    --query-coral: #ff4154;
+    --query-coral: #F8855E;
     --query-gold: #ffd94c;
     --gradient: linear-gradient(to bottom, var(--query-coral), transparent);
     --sb-track-color: #000;
