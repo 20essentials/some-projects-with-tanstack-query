@@ -98,4 +98,8 @@ export const projects = [
     urlFile: baseUrl("/24-contacts-react-router"),
     titleProject: "Contacts React Router",
   },
+  {
+    urlFile: baseUrl("/25-offline-react-router"),
+    titleProject: "Offline React Router",
+  },
 ];
