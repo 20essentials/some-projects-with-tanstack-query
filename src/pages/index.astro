@@ -1,8 +1,25 @@
 ---
-import Hero from '@/components/hero.astro';
-import Layout from '@/layouts/layout.astro';
+import Hero from '@/components/Hero.astro';
+import CodeGallery from '@/components/curved-code-gallery';
+import LumenCinchBackground from '@/components/lumen-cinch-background';
+import ProjectDirectory from '@/components/ProjectDirectory.astro';
+import Layout from '@/layouts/Layout.astro';
+import { baseUrl } from '@/utils/functions';
 ---
 
 <Layout>
-  <Hero />
+  <main class="homepage">
+    <LumenCinchBackground client:load />
+    <Hero />
+    <CodeGallery client:visible={{ rootMargin: '200px' }} />
+    <ProjectDirectory />
+    <img
+      class="homepage__texture"
+      src={baseUrl('/assets/enterprise-texture.webp')}
+      alt=""
+      aria-hidden="true"
+      width="768"
+      height="768"
+    />
+  </main>
 </Layout>

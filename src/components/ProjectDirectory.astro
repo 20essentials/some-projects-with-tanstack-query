@@ -1,0 +1,183 @@
+---
+import { projects } from '@/utils/array-of-projects';
+
+const pascalOverrides: Record<string, string> = {
+  devtools: 'DevTools',
+  dom: 'DOM',
+  graphql: 'GraphQL',
+  nextjs: 'NextJS',
+  tanstack: 'TanStack',
+};
+
+const pascalParts = (label: string) =>
+  label
+    .split(/[^a-zA-Z0-9]+/)
+    .filter(Boolean)
+    .map(
+      (word) =>
+        pascalOverrides[word.toLowerCase()] ??
+        `${word.charAt(0).toUpperCase()}${word.slice(1)}`,
+    );
+---
+
+<footer class="project-directory" aria-labelledby="project-directory-title">
+  <div class="project-directory__inner">
+    <header class="project-directory__header">
+      <h2 id="project-directory-title">Project directory</h2>
+      <a
+        class="project-directory__repository"
+        href="https://github.com/20essentials/some-projects-with-tanstack-query"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub repository
+      </a>
+    </header>
+
+    <nav aria-label="Project source files">
+      <ul class="project-directory__links">
+        {
+          projects.map((project) => (
+            <li>
+              <a
+                href={project.urlFile}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.titleProject} source file on GitHub`}
+              >
+                {
+                  pascalParts(project.titleProject).map((part, index) => (
+                    <span>{index > 0 && <wbr />}{part}</span>
+                  ))
+                }
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+  </div>
+</footer>
+
+<style>
+  .project-directory {
+    position: relative;
+    z-index: 1;
+    padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 6vw, 5rem) 2rem;
+    color: #e8f2f1;
+  }
+
+  .project-directory__inner {
+    width: min(100%, 90rem);
+    margin-inline: auto;
+  }
+
+  .project-directory__header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgb(255 65 84 / 22%);
+  }
+
+  .project-directory__header h2 {
+    font-family: "Funnel Display", sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .project-directory__repository,
+  .project-directory__links a {
+    color: #e8f2f1;
+    text-decoration: none;
+    text-underline-offset: 0.25em;
+    transition: color 160ms ease;
+  }
+
+  .project-directory__repository {
+    flex: none;
+    color: #ffd94c;
+    font-size: 0.95rem;
+  }
+
+  .project-directory__repository:hover,
+  .project-directory__links a:hover {
+    color: #ff4154;
+    text-decoration: underline;
+  }
+
+  .project-directory__repository:focus-visible,
+  .project-directory__links a:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid #ff4154;
+    outline-offset: 4px;
+  }
+
+  .project-directory__links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem 2rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-directory__links li {
+    min-width: 0;
+  }
+
+  .project-directory__links a {
+    display: inline-block;
+    max-width: 100%;
+    font-size: 0;
+    line-height: 1.35;
+    overflow-wrap: normal;
+  }
+
+  .project-directory__links a span {
+    font-size: clamp(0.9rem, 1.15vw, 1rem);
+  }
+
+  @media (max-width: 900px) {
+    .project-directory__links {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 620px) {
+    .project-directory {
+      padding-inline: 1.25rem;
+    }
+
+    .project-directory__header {
+      align-items: start;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-directory__links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .project-directory__links a {
+      font-size: 0;
+    }
+
+    .project-directory__links a span {
+      font-size: 0.85rem;
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-directory__repository,
+    .project-directory__links a {
+      transition: none;
+    }
+  }
+</style>

@@ -1,13 +1,18 @@
 ---
-
+import { baseUrl } from '@/utils/functions';
 ---
 
-<section class='am-hero'>
-  <h2>Hello</h2>
+<section class="homepage-hero" aria-labelledby="homepage-title">
+  <img
+    class="homepage-hero__logo"
+    src={baseUrl('/assets/tanstack-query-mark.png')}
+    alt=""
+    aria-hidden="true"
+    width="230"
+    height="180"
+  />
+  <h1 id="homepage-title">
+    <span>Some projects with</span>
+    <span>Tanstack Query</span>
+  </h1>
 </section>
-<style>
-  .am-hero {
-    background-color: lightgreen;
-    height: 100vh;
-  }
-</style>
